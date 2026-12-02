@@ -18,11 +18,11 @@ full adds pass_dy. Tagging jets and all cuts follow the snapshot exactly.
 
 Commands, from repository root (new build/output paths only):
 ```bash
-ROOT_PREFIX=/home/naris/miniforge3/envs/hep
-g++ -std=c++17 -O2 validation/physics_checkpoints/mjj/checkpoint.cpp -I "$ROOT_PREFIX/include" -I MG5_aMC_v3_8_0/HEPTools/hepmc/include -L "$ROOT_PREFIX/lib" -L MG5_aMC_v3_8_0/HEPTools/hepmc/lib -Wl,-rpath,/home/naris/miniforge3/envs/hep/lib -Wl,-rpath,/home/naris/projects/collider_to_cosmos/MG5_aMC_v3_8_0/HEPTools/hepmc/lib -lCore -lHist -lRIO -lTree -lfastjettools -lfastjet -lHepMC -o validation/physics_checkpoints/mjj/checkpoint > validation/physics_checkpoints/mjj/build.log 2>&1
+ROOT_PREFIX=$HOME/miniforge3/envs/hep
+g++ -std=c++17 -O2 validation/physics_checkpoints/mjj/checkpoint.cpp -I "$ROOT_PREFIX/include" -I MG5_aMC_v3_8_0/HEPTools/hepmc/include -L "$ROOT_PREFIX/lib" -L MG5_aMC_v3_8_0/HEPTools/hepmc/lib -Wl,-rpath,$HOME/miniforge3/envs/hep/lib -Wl,-rpath,$PROJECT_ROOT/MG5_aMC_v3_8_0/HEPTools/hepmc/lib -lCore -lHist -lRIO -lTree -lfastjettools -lfastjet -lHepMC -o validation/physics_checkpoints/mjj/checkpoint > validation/physics_checkpoints/mjj/build.log 2>&1
 cd validation/physics_checkpoints/mjj
 ./checkpoint > analysis_run.log 2>&1
-/home/naris/miniforge3/envs/hep/bin/python -B plot.py > plot.log 2>&1
+$HOME/miniforge3/envs/hep/bin/python -B plot.py > plot.log 2>&1
 ```
 An initial incorrect executable path failed before execution; run.log preserves
 that error. The corrected command above was used. Do not rerun over outputs.

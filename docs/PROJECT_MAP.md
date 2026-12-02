@@ -9,10 +9,10 @@ at their existing locations. `results/samples.json` keeps the original
 
 | Sample | HepMC input | Final ROOT reference |
 |---|---|---|
-| EW + | [ew_plus.hepmc](../data/sm/hepmc/ew_plus.hepmc) | [ew_plus.root](../data/sm/root/ew_plus.root) |
-| EW - | [ew_minus.hepmc](../data/sm/hepmc/ew_minus.hepmc) | [ew_minus.root](../data/sm/root/ew_minus.root) |
-| QCD + | [qcd_plus.hepmc](../data/sm/hepmc/qcd_plus.hepmc) | [qcd_plus.root](../data/sm/root/qcd_plus.root) |
-| QCD - | [qcd_minus.hepmc](../data/sm/hepmc/qcd_minus.hepmc) | [qcd_minus.root](../data/sm/root/qcd_minus.root) |
+| EW + | ew_plus.hepmc (local archive: `data/sm/hepmc/ew_plus.hepmc`) | [ew_plus.root](../results/datasets/ew_plus.root) |
+| EW - | ew_minus.hepmc (local archive: `data/sm/hepmc/ew_minus.hepmc`) | [ew_minus.root](../results/datasets/ew_minus.root) |
+| QCD + | qcd_plus.hepmc (local archive: `data/sm/hepmc/qcd_plus.hepmc`) | [qcd_plus.root](../results/datasets/qcd_plus.root) |
+| QCD - | qcd_minus.hepmc (local archive: `data/sm/hepmc/qcd_minus.hepmc`) | [qcd_minus.root](../results/datasets/qcd_minus.root) |
 
 The QCD negative link resolves to `tag_1_pythia8_events_verified.hepmc`;
 the empty file without `_verified` is not an input. Original data are local
@@ -47,13 +47,13 @@ dependency; its future disposition is unresolved.
 | [CMakeLists.txt](../CMakeLists.txt) | C++17; builds only `particle_level`; finds ROOT and uses FastJet in `CONDA_PREFIX`. Pythia 8.317, its XML data, and HepMC2 are resolved under the top-level `MG5_aMC_v3_8_0/HEPTools`. |
 | [particle_level.cpp](../analysis/particle_level.cpp) | Maintained entry point, with `lifetime` as default and `status1` for regressions. Includes [reconstruction.h](../validation/lifetime_impact/reconstruction.h) by relative path. |
 | [archived lhe_reader.cpp](../archive/lhe_study/lhe_reader.cpp), [ROOT macros](../analysis/macros/fiducial_shapes.C) | Historical LHE and plotting utilities. The LHE reader is not a CMake target. The release comparison reads the four selected ROOT trees via the production Python script. |
-| [Pilot](../production_runs/ew_wpwpjj_pilot_1000_seed271828/README.md) | 1k EW positive-charge sample and LHAPDF diagnosis. Scientific evidence for the unresolved comparison with the 50k parent. |
-| [EW W⁺W⁺ parent](../production_runs/ew_wpwpjj_50000_seed314159/README.md) and [10k subset](../production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/README.md) | Parent LHE, formatting correction, reproducible subset, and two positive-charge ROOT results. |
-| [Incomplete EW W⁻W⁻](../production_runs/ew_wmwmjj_10000_seed161803/README.md) | Preserves the 3,031-event failed production and the **valid** archived QCD W⁻W⁻ analysis under the same directory. |
-| [Manual EW process](../production_runs/ew_wmwmjj_manual/Events/run_01/run_01_tag_1_banner.txt) and [analysis](../production_runs/ew_wmwmjj_manual_analysis_seed161805/README.md) | Original manual input and separate corrected LHE, HepMC, ROOT and final comparison. |
-| [Archived QCD W⁺W⁺ banner](../sm_wpwpjj_leptonic/Events/run_04/run_04_tag_1_banner.txt), [QCD W⁻W⁻ banner](../sm_wmwmjj_leptonic/Events/run_01/run_01_tag_1_banner.txt) | Original QCD provenance. The local names and old banner syntax can be misleading. Use the coupling-order evidence in [results index](RESULTS_INDEX.md). |
+| Pilot (local archive: `production_runs/ew_wpwpjj_pilot_1000_seed271828/README.md`) | 1k EW positive-charge sample and LHAPDF diagnosis. Scientific evidence for the unresolved comparison with the 50k parent. |
+| EW W⁺W⁺ parent (local archive: `production_runs/ew_wpwpjj_50000_seed314159/README.md`) and 10k subset (local archive: `production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/README.md`) | Parent LHE, formatting correction, reproducible subset, and two positive-charge ROOT results. |
+| Incomplete EW W⁻W⁻ (local archive: `production_runs/ew_wmwmjj_10000_seed161803/README.md`) | Preserves the 3,031-event failed production and the **valid** archived QCD W⁻W⁻ analysis under the same directory. |
+| [Manual EW process](../configs/sm/ew_minus/banner.txt) and analysis (local archive: `production_runs/ew_wmwmjj_manual_analysis_seed161805/README.md`) | Original manual input and separate corrected LHE, HepMC, ROOT and final comparison. |
+| [Archived QCD W⁺W⁺ banner](../configs/sm/qcd_plus/banner.txt), [QCD W⁻W⁻ banner](../configs/sm/qcd_minus/banner.txt) | Original QCD provenance. The local names and old banner syntax can be misleading. Use the coupling-order evidence in [results index](RESULTS_INDEX.md). |
 | [Validation](../validation/atlas_fiducial_audit/README.md) | Stable-particle, lifetime/jet and tagging-threshold checks, cutflow regressions, and ATLAS audit notes. Preserve source, logs, input identities and outputs together. |
-| [References](../references/README.md), [workflow](../workflow.txt), [ROOT quick reference](../ROOT_QUICK_REFERENCE_Collider_to_Cosmos_v0.2.txt) | Papers and historical documentation. Some historical sample labels and output pointers predate the curated index. |
+| [References](../references/README.md), workflow (local archive: `workflow.txt`), [ROOT quick reference](PHASE1.md) | Papers and historical documentation. Some historical sample labels and output pointers predate the curated index. |
 | [Results](../results/README.md) | Relative links to the validated plots and tables, sample metadata, and checksums. |
 
 Top-level legacy plots, generic ROOT names in the root/build/analysis

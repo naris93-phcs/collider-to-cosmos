@@ -1,6 +1,6 @@
 # Collider to Cosmos — χώρος εργασίας διπλωματικής
 
-Ανοίγω αυτόν τον φάκελο για να βλέπω κώδικα, τέσσερα SM samples και έτοιμα
+Ανοίγω αυτόν τον φάκελο για να βλέπω κώδικα, τέσσερα SM samples, πέντε GM benchmarks και έτοιμα
 αποτελέσματα χωρίς περιήγηση στα generated MadGraph directories.
 Τα links δείχνουν στα υπάρχοντα αρχεία· δεν δημιουργήθηκαν νέα physics data.
 
@@ -9,18 +9,18 @@
 | Φάκελος | Τι ανοίγω συνήθως |
 |---|---|
 | [analysis/](analysis/) | `particle_level.cpp`, `reconstruction.h` και τα δύο χρήσιμα ROOT macros |
-| [samples/hepmc/](samples/hepmc/) | Τα τέσσερα showered particle-level inputs |
-| [samples/root/](samples/root/) | Τα τέσσερα διατηρούμενα τελικά ROOT |
+| samples/hepmc/ (local archive: `thesis_workspace/samples/hepmc`) | Τα showered inputs για SM και GM |
+| [samples/root/](../results/datasets) | Τα διατηρούμενα τελικά ROOT για SM και GM |
 | [plots/](plots/) | `four_sample_fiducial.pdf`, `combined_cutflow.pdf` και `physics_gallery/` |
-| [results/](results/) | `cross_sections.csv`, `cutflow.csv`, `samples.json`, distributions και comparison JSON |
-| [configs/](configs/) | Καταγεγραμμένες process/parameter/shower cards και generator banners |
+| [results/](results/) | `cross_sections.csv`, `cutflow.csv`, `samples.json`, distributions και comparison JSON για SM. Στο [gm/](results/gm/) βρίσκονται τα GM cutflows, rates, provenance και checksums |
+| [configs/](../configs) | Καταγεγραμμένες process/parameter/shower cards και generator banners |
 
 Ο δικός μας ενεργός C++ κώδικας βρίσκεται στο `analysis/particle_level.cpp`
 του κύριου repository. Το MG5 παράγει επιπλέον software/process directories·
 εκείνα δεν είναι ανεξάρτητα thesis analyses και δεν χρειάζονται για προβολή.
 Τα historical archives και το `analysis/pythia8312/` δεν εκτίθενται εδώ.
 
-## Τα τέσσερα samples
+## Τα τέσσερα SM samples
 
 EW = electroweak-induced, QCD = QCD-induced WWjj. `plus` = W+W+,
 `minus` = W−W−, όχι πρόσημο event weight. Χρησιμοποιούν κοινή `lifetime`
@@ -28,22 +28,39 @@ particle-level ανάλυση, με 10.000 analyzed events ανά sample.
 
 | Όνομα | HepMC | ROOT | Selected |
 |---|---|---|---:|
-| EW+ | [ew_plus.hepmc](samples/hepmc/ew_plus.hepmc) | [ew_plus.root](samples/root/ew_plus.root) | 1.971 |
-| EW− | [ew_minus.hepmc](samples/hepmc/ew_minus.hepmc) | [ew_minus.root](samples/root/ew_minus.root) | 1.848 |
-| QCD+ | [qcd_plus.hepmc](samples/hepmc/qcd_plus.hepmc) | [qcd_plus.root](samples/root/qcd_plus.root) | 339 |
-| QCD− | [qcd_minus.hepmc](samples/hepmc/qcd_minus.hepmc) | [qcd_minus.root](samples/root/qcd_minus.root) | 291 |
+| EW+ | ew_plus.hepmc (local archive: `thesis_workspace/samples/hepmc/ew_plus.hepmc`) | [ew_plus.root](../results/datasets/ew_plus.root) | 1.971 |
+| EW− | ew_minus.hepmc (local archive: `thesis_workspace/samples/hepmc/ew_minus.hepmc`) | [ew_minus.root](../results/datasets/ew_minus.root) | 1.848 |
+| QCD+ | qcd_plus.hepmc (local archive: `thesis_workspace/samples/hepmc/qcd_plus.hepmc`) | [qcd_plus.root](../results/datasets/qcd_plus.root) | 339 |
+| QCD− | qcd_minus.hepmc (local archive: `thesis_workspace/samples/hepmc/qcd_minus.hepmc`) | [qcd_minus.root](../results/datasets/qcd_minus.root) | 291 |
 
 Οι σύνδεσμοι περνούν από τα canonical `data/sm/` paths. Ειδικά το QCD−
 καταλήγει στο `tag_1_pythia8_events_verified.hepmc`, ποτέ στο retired empty file.
 Τα rates είναι preliminary: παραμένει το +6.05% EW+ pilot/parent ζήτημα,
 το ATLAS fiducial audit είναι incomplete και λείπουν interference/systematics.
 
+## Τα πέντε GM benchmarks
+
+| Μάζα H₅⁺⁺ | HepMC | ROOT | Selected / generated |
+|---|---|---|---:|
+| 150 GeV | gm_150.hepmc (local archive: `thesis_workspace/samples/hepmc/gm_150.hepmc`) | [gm_150.root](../results/datasets/gm_150.root) | 724 / 10.000 |
+| 300 GeV | gm_300.hepmc (local archive: `thesis_workspace/samples/hepmc/gm_300.hepmc`) | [gm_300.root](../results/datasets/gm_300.root) | 1.765 / 10.000 |
+| 450 GeV | gm_450.hepmc (local archive: `thesis_workspace/samples/hepmc/gm_450.hepmc`) | [gm_450.root](../results/datasets/gm_450.root) | 2.290 / 10.000 |
+| 600 GeV | gm_600.hepmc (local archive: `thesis_workspace/samples/hepmc/gm_600.hepmc`) | [gm_600.root](../results/datasets/gm_600.root) | 2.712 / 10.000 |
+| 750 GeV | gm_750.hepmc (local archive: `thesis_workspace/samples/hepmc/gm_750.hepmc`) | [gm_750.root](../results/datasets/gm_750.root) | 2.800 / 10.000 |
+
+Τα πέντε GM links οδηγούν στα original `run_03` έως `run_07` με σειρά μάζας. Το εγκεκριμένο grid είναι 150, 300, 450, 600 και 750 GeV.
+Τα [GM rates](results/gm/cross_sections.csv) είναι προκαταρκτικά
+αποτελέσματα particle level με ATLAS-inspired επιλογή σε `lifetime` και `prompt`.
+Οι αρχικές διαδρομές και οι εκκρεμότητες καταγράφονται στο [GM manifest](results/gm/samples.json).
+Από το repository root, `sha256sum -c thesis_workspace/results/gm/SHA256SUMS`
+ελέγχει τα GM exports και τα αντίστοιχα αρχεία προέλευσης.
+
 ## VS Code και terminal
 
-Από WSL Ubuntu ανοίγω:
+Στο WSL Ubuntu ορίζω το PROJECT_ROOT στη διαδρομή του checkout και ανοίγω:
 
 ```bash
-cd /home/naris/projects/collider_to_cosmos
+cd "$PROJECT_ROOT"
 code Collider_to_Cosmos_Thesis.code-workspace
 ```
 
@@ -57,7 +74,7 @@ source "$HOME/miniforge3/etc/profile.d/conda.sh"
 conda activate hep
 ```
 
-Αναμένω `pwd` = `/home/naris/projects/collider_to_cosmos`. Αν άνοιξα terminal
+Αναμένω `pwd` = `$PROJECT_ROOT`. Αν άνοιξα terminal
 από άλλο σημείο, επιστρέφω με το `cd` παραπάνω. Αν βρίσκομαι μέσα στο
 `thesis_workspace/`, το `cd ..` επιστρέφει στο κύριο repository.
 
@@ -156,10 +173,10 @@ readlink -e thesis_workspace/analysis/reconstruction.h
 γίνονται από το repository root με το υπάρχον CMake και original source paths,
 όχι με νέα build definition μέσα σε αυτόν τον φάκελο.
 Για build/run οδηγίες: [κύριο README](../README.md) και
-[οδηγός χρήσης](../ROOT_QUICK_REFERENCE_Collider_to_Cosmos_v0.2.txt).
+[οδηγός χρήσης](../docs/PHASE1.md).
 Το `SHA256SUMS` χρησιμοποιεί repository-relative paths, άρα ελέγχεται από εκεί.
 
-Το νέο τοπικό `.gitignore` επιτρέπει μόνο τα οκτώ sample navigation links
+Το τοπικό `.gitignore` επιτρέπει τα δεκαοκτώ ονομαστικά sample navigation links
 που αλλιώς θα αγνοούνταν λόγω κατάληξης. Δεν αλλάζει την πολιτική για τα
 original datasets. Το Git αποθηκεύει link targets, όχι τα μεγάλα event files.
 Χωρίς τα originals ένα checkout έχει broken data links· απαιτείται data backup.

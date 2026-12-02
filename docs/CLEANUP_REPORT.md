@@ -52,7 +52,7 @@ outputs record how the parser problem was diagnosed.
 
 ## Operations requiring approval
 
-1. **README merge.** Merge [the draft](README_DRAFT.md) into the existing
+1. **README merge.** Merge the draft (local archive: `docs/README_DRAFT.md`) into the existing
    root README, preserving its local changes and migrating useful older
    notes with intact links. Rewrite the draft's documentation-relative
    paths for the root. The root README already has uncommitted edits.

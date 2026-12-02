@@ -1,0 +1,13 @@
+stage,events
+Generated,10000
+Two dressed leptons,3259
+Same sign,3259
+mll > 20,3226
+Third lepton veto,3226
+Dielectron Z veto,3116
+MET > 30,2730
+b-jet veto,2649
+At least two jets,2541
+Tagging pT,2247
+mjj > 500,772
+abs(dy_jj) > 2,339

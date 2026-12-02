@@ -26,7 +26,7 @@ sample inventory. Negative execution and generation remain untested.
 
 ## Prepared cards
 
-The source is the [archived run_04 banner](../../sm_wpwpjj_leptonic/Events/run_04/run_04_tag_1_banner.txt)
+The source is the [archived run_04 banner](../../configs/sm/qcd_plus/banner.txt)
 (MG 3.8.0), rather than today's working Cards directory.
 
 - [proc_card.mg5](cards/proc_card.mg5): archived MG5ProcCard with the same
@@ -44,7 +44,7 @@ The source is the [archived run_04 banner](../../sm_wpwpjj_leptonic/Events/run_0
   be mistaken for the analysis fiducial cuts. event_norm=average remains.
 - [param_card.dat](cards/param_card.dat): archived SLHA content, including
   the same masses and widths.
-- [pythia8.cmd](cards/pythia8.cmd): byte-identical to archived run_04
+- pythia8.cmd (local archive: `validation/charge_channel_preparation/cards/pythia8.cmd`): byte-identical to archived run_04
   tag_1_pythia8.cmd, verified against its banner block. Use the bundled
   Pythia **8.317**, not the Conda 8.312. No tune, decay, MPI, shower,
   hadronization or random setting was added. The archived MPI-off line
@@ -69,13 +69,13 @@ rerunning over an existing directory.
 
 ```bash
 set -euo pipefail
-R=/home/naris/projects/collider_to_cosmos
+R=$PROJECT_ROOT
 cd "$R"
 C="$R/validation/charge_channel_preparation/cards"
 W="$R/production_runs/wmwmjj_10k_seed314161"
 P="$W/sm_wmwmjj_leptonic"
 NAME=wmwmjj_10k_seed314161
-E=/home/naris/miniforge3/envs/hep
+E=$HOME/miniforge3/envs/hep
 
 test ! -e "$W"
 test ! -L "$W"

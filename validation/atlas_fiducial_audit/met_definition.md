@@ -8,7 +8,7 @@ analysis-specific υλοποίηση που να κλείνει αυτό το κ
 
 ## Τι λέει η δημοσίευση
 
-Στο [τοπικό PDF, §7.1, σ. 17](../../references/papers/ATLAS_2024_SSWWjj.pdf#page=17)
+Στο [τοπικό PDF, §7.1, σ. 17](https://arxiv.org/abs/2312.00420)
 η κρίσιμη διατύπωση είναι «visible final-state objects that meet these
 criteria». Ελέγχθηκε το κείμενο απευθείας από το PDF (content stream 595).
 Η διατύπωση δείχνει συλλογή ορατών objects που υπόκεινται σε κριτήρια:

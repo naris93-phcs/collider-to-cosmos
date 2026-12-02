@@ -25,3 +25,16 @@ sm_wmwmjj_leptonic/** linguist-generated=true
 # Exclude generated simulation trees from language detection
 production_runs/** linguist-detectable=false
 sm_wmwmjj_leptonic/** linguist-detectable=false
+
+# Preserve the original spacing of archived cards, banners and generator records.
+configs/gm/*/*.dat whitespace=-trailing-space,-space-before-tab
+configs/gm/*/banner.txt whitespace=-trailing-space,-space-before-tab
+configs/gm/*/point_validation.txt whitespace=-trailing-space,-space-before-tab
+configs/gm/*/shower.cmd whitespace=-trailing-space,-space-before-tab
+configs/sm/qcd_plus/banner.txt whitespace=-trailing-space,-space-before-tab
+configs/sm/qcd_plus/shower_settings_excerpt.txt whitespace=-trailing-space,-space-before-tab
+# Keep the original SM CSV byte representation and historical ROOT canvas macro.
+results/cross_sections.csv whitespace=cr-at-eol
+results/cutflow.csv whitespace=cr-at-eol
+results/distributions.csv whitespace=cr-at-eol
+thesis_workspace/results/gm/plots/lepton1_pt_xsec.C whitespace=-trailing-space

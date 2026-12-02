@@ -1,0 +1,17 @@
+gm_150 | run_03 / tag_2 | lifetime + prompt
+Reconstructed cumulative cutflow from ROOT h_cutflow. Preliminary ATLAS-inspired particle-level selection.
+Source: production_runs/gm_h5pp_leptonic/Events/run_03/gm_h5pp_150_relaxed_lifetime_prompt.root
+Final bin verified against fiducial_events: 724 entries.
+Stage                       Events   % of generated
+Generated                    10000          100.00%
+2 dressed leptons             3534           35.34%
+Same sign                     3534           35.34%
+mll > 20                      3515           35.15%
+3rd lepton veto               3515           35.15%
+Z veto (ee)                   3201           32.01%
+MET > 30                      2301           23.01%
+b-jet veto                    2272           22.72%
+>= 2 jets                     1831           18.31%
+Jet pT                        1283           12.83%
+mjj > 500                      736            7.36%
+|dy_jj| > 2                    724            7.24%

@@ -1,5 +1,8 @@
 # Reproducibility
 
+For the proposed public layout and explicit dependency prefixes, see the
+[Phase 1 release guide](PHASE1.md). This page records the original local layout.
+
 The checked comparison can be reconstructed from preserved event files and
 ROOT trees. The commands below describe reproduction in new output locations.
 The curation pass did not execute them.
@@ -40,10 +43,10 @@ at their existing locations. `results/samples.json` keeps the original
 
 | Sample | HepMC input | Final ROOT reference |
 |---|---|---|
-| EW + | [ew_plus.hepmc](../data/sm/hepmc/ew_plus.hepmc) | [ew_plus.root](../data/sm/root/ew_plus.root) |
-| EW - | [ew_minus.hepmc](../data/sm/hepmc/ew_minus.hepmc) | [ew_minus.root](../data/sm/root/ew_minus.root) |
-| QCD + | [qcd_plus.hepmc](../data/sm/hepmc/qcd_plus.hepmc) | [qcd_plus.root](../data/sm/root/qcd_plus.root) |
-| QCD - | [qcd_minus.hepmc](../data/sm/hepmc/qcd_minus.hepmc) | [qcd_minus.root](../data/sm/root/qcd_minus.root) |
+| EW + | ew_plus.hepmc (local archive: `data/sm/hepmc/ew_plus.hepmc`) | [ew_plus.root](../results/datasets/ew_plus.root) |
+| EW - | ew_minus.hepmc (local archive: `data/sm/hepmc/ew_minus.hepmc`) | [ew_minus.root](../results/datasets/ew_minus.root) |
+| QCD + | qcd_plus.hepmc (local archive: `data/sm/hepmc/qcd_plus.hepmc`) | [qcd_plus.root](../results/datasets/qcd_plus.root) |
+| QCD - | qcd_minus.hepmc (local archive: `data/sm/hepmc/qcd_minus.hepmc`) | [qcd_minus.root](../results/datasets/qcd_minus.root) |
 
 The QCD negative link resolves to `tag_1_pythia8_events_verified.hepmc`;
 the empty file without `_verified` is not an input. Original data are local
@@ -71,7 +74,7 @@ results and can be opened read-only without replaying the analysis.
 
 ## Generator records and LHE preparation
 
-- EW W⁺W⁺ parent. The [export card](../production_runs/ew_wpwpjj_50000_seed314159/cards/process.mg5)
+- EW W⁺W⁺ parent. The export card (local archive: `production_runs/ew_wpwpjj_50000_seed314159/cards/process.mg5`)
   contains the exact process, with the original output path. Export used
   `python3 -B MG5_aMC_v3_8_0/bin/mg5_aMC cards/process.mg5` from the isolated
   run directory. After copying the preserved run and parameter cards into
@@ -80,17 +83,17 @@ results and can be opened read-only without replaying the analysis.
   from the generated process directory. These historical commands point to
   the archived production identity. A replay would require a fresh export
   path and run name.
-- Positive shower input. [prepare_lhe.py](../production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/prepare_lhe.py)
+- Positive shower input. prepare_lhe.py (local archive: `production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/prepare_lhe.py`)
   verifies the parent hash, removes only the header gaps, and selects
   10,000 indices uniformly without replacement using seed 314161, in source
   order. It updates both subset event-count fields and preserves average
   weights. In an isolated copy of the script directory without the output
   files, use `python3 -B prepare_lhe.py /absolute/path/to/parent.lhe.gz`.
-- EW W⁻W⁻ manual run. The generated [process directory](../production_runs/ew_wmwmjj_manual/Cards/proc_card_mg5.dat)
-  and [banner](../production_runs/ew_wmwmjj_manual/Events/run_01/run_01_tag_1_banner.txt)
+- EW W⁻W⁻ manual run. The generated process directory (local archive: `production_runs/ew_wmwmjj_manual/Cards/proc_card_mg5.dat`)
+  and [banner](../configs/sm/ew_minus/banner.txt)
   establish the process and parameters. The exact interactive MadGraph
   invocation has not been reconstructed. Use the preserved LHE for replay.
-  [prepare_lhe.py](../production_runs/ew_wmwmjj_manual_analysis_seed161805/prepare_lhe.py)
+  prepare_lhe.py (local archive: `production_runs/ew_wmwmjj_manual_analysis_seed161805/prepare_lhe.py`)
   performs count, flavour and numeric checks and produces the formatting-only
   copy when needed.
 - QCD reuse. For exact reproduction from the shower stage, use the archived
@@ -100,7 +103,7 @@ results and can be opened read-only without replaying the analysis.
 
 ## Shower and particle-level execution
 
-The negative EW [postprocess.sh](../production_runs/ew_wmwmjj_manual_analysis_seed161805/postprocess.sh)
+The negative EW postprocess.sh (local archive: `production_runs/ew_wmwmjj_manual_analysis_seed161805/postprocess.sh`)
 is the recorded end-to-end command. It validates and repairs the LHE,
 compiles the 8.317 reader probe, verifies all records, writes the
 run-specific card, showers, checks event counts/weights, and runs lifetime

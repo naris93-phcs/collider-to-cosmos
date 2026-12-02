@@ -1,0 +1,30 @@
+{
+  "banner": "run_06_tag_2_banner.txt",
+  "generator_sigma_pb": "0.00017800357107542977",
+  "integration_error_pb": "6.098831E-7",
+  "mg5_seed": 600051,
+  "banner_mass_gev": 599.9998533063491,
+  "banner_width_gev": 0.6248205469411995,
+  "lhe_nominal_weight": 0.00017800357,
+  "lhe_events": 10000,
+  "hepmc": "tag_2_pythia8_events.hepmc",
+  "hepmc_events": 10000,
+  "hepmc_nominal_weight": 0.00017800357000000004,
+  "hepmc_merging_slot_values": [
+    0.00017800357000000004
+  ],
+  "hepmc_numbering_sequence_sizes": [
+    834,
+    834,
+    834,
+    834,
+    833,
+    833,
+    833,
+    833,
+    833,
+    833,
+    833,
+    833
+  ]
+}

@@ -9,7 +9,7 @@ Commands used from the repository root, with fresh output paths:
 
 ```bash
 D=validation/strict_tagging_pt
-export CONDA_PREFIX=/home/naris/miniforge3/envs/hep
+export CONDA_PREFIX=$HOME/miniforge3/envs/hep
 H=$PWD/MG5_aMC_v3_8_0/HEPTools
 export LD_LIBRARY_PATH="$H/pythia8/lib:$H/hepmc/lib:$CONDA_PREFIX/lib"
 export PYTHIA8DATA="$H/pythia8/share/Pythia8/xmldoc"

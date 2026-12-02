@@ -1,0 +1,13 @@
+PROJECT_ROOT/MG5_aMC_v3_8_0/madgraph/iolibs/file_writers.py:188: SyntaxWarning: invalid escape sequence '\s'
+  keyword_pairs = {r'^if.+then\s*$': ('^end\s*if', 2),
+PDG 252: model mass=639.860271600642 GeV, width=0.702981208688148 GeV
+PDG 253: model mass=626.577291979767 GeV, width=0.723371845874464 GeV
+PDG 254: model mass=626.577291979767 GeV, width=0.710573162765344 GeV
+PDG 255: model mass=599.999853306349 GeV, width=0.624820546941199 GeV
+PDG 256: model mass=599.999853306349 GeV, width=0.614749551464953 GeV
+PDG 257: model mass=599.999853306349 GeV, width=0.611543803116456 GeV
+lam1 (0.04305465936003601+0j)
+vphi (244.98532278346264+0j)
+vchi (8.705174385674137+0j)
+sa (-0.1132131421823523+0j)
+Restricted SM inputs and charged-scalar QNUMBERS preserved.

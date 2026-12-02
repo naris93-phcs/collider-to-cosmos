@@ -1,3 +1,0 @@
-      DATA (MIRRORPROCS(I),I=1,14)/.FALSE.,.FALSE.,.TRUE.,.TRUE.
-     $ ,.TRUE.,.TRUE.,.TRUE.,.TRUE.,.TRUE.,.TRUE.,.FALSE.,.FALSE.
-     $ ,.TRUE.,.TRUE./

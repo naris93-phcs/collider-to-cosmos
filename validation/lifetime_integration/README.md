@@ -15,7 +15,7 @@ implementation of the algorithm is maintained.
 From the repository root, with the existing local dependencies:
 
 ```bash
-export CONDA_PREFIX=/home/naris/miniforge3/envs/hep
+export CONDA_PREFIX=$HOME/miniforge3/envs/hep
 cmake -S . -B validation/lifetime_integration/build \
   -DCMAKE_PREFIX_PATH="$CONDA_PREFIX" -DCMAKE_BUILD_TYPE=Release
 cmake --build validation/lifetime_integration/build

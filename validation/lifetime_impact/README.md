@@ -6,7 +6,7 @@ archived input remain unchanged. All counts are unweighted; the same input
 weight is recorded and verified between modes, never used as a cross section.
 
 Run from repository root: `bash validation/lifetime_impact/run.sh`, then
-`/home/naris/miniforge3/envs/hep/bin/python -B validation/lifetime_impact/summarize.py`.
+`$HOME/miniforge3/envs/hep/bin/python -B validation/lifetime_impact/summarize.py`.
 run.sh contains exact compilation/library/rpath/input commands and refuses
 existing CSV/ROOT destinations. For fresh reproduction use a fresh checkpoint
 copy; do not overwrite these artifacts. prepare.py documents the exact source

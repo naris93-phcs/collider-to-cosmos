@@ -1,6 +1,6 @@
 # Four-sample results index
 
-Preliminary Standard Model LO same-sign WWjj baseline at 13 TeV, using resonant W decay chains to direct e/μ and the common `lifetime` particle-level selection. The curated figures and tables are exposed in [results/](../results/README.md). The [comparison code](../production_runs/ew_wmwmjj_manual_analysis_seed161805/compare.py) uses the four selected-event trees.
+Preliminary Standard Model LO same-sign WWjj baseline at 13 TeV, using resonant W decay chains to direct e/μ and the common `lifetime` particle-level selection. The curated figures and tables are exposed in [results/](../results/README.md). The comparison code (local archive: `production_runs/ew_wmwmjj_manual_analysis_seed161805/compare.py`) uses the four selected-event trees.
 
 | Sample | Generated parent | Read in ROOT | Selected | Acceptance ± MC stat. (percentage points) | Generator ± integration (fb) | Fiducial ± MC stat. (fb) | Fiducial propagated integration (fb) |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -25,10 +25,10 @@ at their existing locations. `results/samples.json` keeps the original
 
 | Sample | HepMC input | Final ROOT reference |
 |---|---|---|
-| EW + | [ew_plus.hepmc](../data/sm/hepmc/ew_plus.hepmc) | [ew_plus.root](../data/sm/root/ew_plus.root) |
-| EW - | [ew_minus.hepmc](../data/sm/hepmc/ew_minus.hepmc) | [ew_minus.root](../data/sm/root/ew_minus.root) |
-| QCD + | [qcd_plus.hepmc](../data/sm/hepmc/qcd_plus.hepmc) | [qcd_plus.root](../data/sm/root/qcd_plus.root) |
-| QCD - | [qcd_minus.hepmc](../data/sm/hepmc/qcd_minus.hepmc) | [qcd_minus.root](../data/sm/root/qcd_minus.root) |
+| EW + | ew_plus.hepmc (local archive: `data/sm/hepmc/ew_plus.hepmc`) | [ew_plus.root](../results/datasets/ew_plus.root) |
+| EW - | ew_minus.hepmc (local archive: `data/sm/hepmc/ew_minus.hepmc`) | [ew_minus.root](../results/datasets/ew_minus.root) |
+| QCD + | qcd_plus.hepmc (local archive: `data/sm/hepmc/qcd_plus.hepmc`) | [qcd_plus.root](../results/datasets/qcd_plus.root) |
+| QCD - | qcd_minus.hepmc (local archive: `data/sm/hepmc/qcd_minus.hepmc`) | [qcd_minus.root](../results/datasets/qcd_minus.root) |
 
 The QCD negative link resolves to `tag_1_pythia8_events_verified.hepmc`;
 the empty file without `_verified` is not an input. Original data are local
@@ -41,22 +41,22 @@ See [historical results](HISTORICAL_RESULTS.md) for other event/ROOT files.
 ### EW W⁺W⁺jj
 
 - Production `QCD=0 QED=4`; decay-combined amplitudes `QCD=0 QED=6`. MadGraph seed `314159` (banner). Subset selection seed `314161`. Pythia seed `314160`.
-- [original lhe](../production_runs/ew_wpwpjj_50000_seed314159/sm_ew_wpwpjj_leptonic/Events/ew_wpwp_50000_seed314159/unweighted_events.lhe.gz) · [banner](../production_runs/ew_wpwpjj_50000_seed314159/sm_ew_wpwpjj_leptonic/Events/ew_wpwp_50000_seed314159/ew_wpwp_50000_seed314159_tag_1_banner.txt) · [shower lhe](../production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/ew_wpwpjj_10000_subset.lhe.gz) · [shower card](../production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/shower/pythia8.cmd) · [shower log](../production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/shower/shower.log) · [hepmc](../production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/shower/ew_wpwpjj_10000_pythia8317.hepmc) · [root](../production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/analysis/ew_wpwpjj_10000_lifetime.root) · [validation](../production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/README.md).
+- original lhe (local archive: `production_runs/ew_wpwpjj_50000_seed314159/sm_ew_wpwpjj_leptonic/Events/ew_wpwp_50000_seed314159/unweighted_events.lhe.gz`) · [banner](../configs/sm/ew_plus/banner.txt) · shower lhe (local archive: `production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/ew_wpwpjj_10000_subset.lhe.gz`) · [shower card](../configs/sm/ew_plus/shower.cmd) · shower log (local archive: `production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/shower/shower.log`) · hepmc (local archive: `production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/shower/ew_wpwpjj_10000_pythia8317.hepmc`) · root (local archive: `production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/analysis/ew_wpwpjj_10000_lifetime.root`) · validation (local archive: `production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/README.md`).
 
 ### EW W⁻W⁻jj
 
 - Production `QCD=0 QED=4`; decay-combined amplitudes `QCD=0 QED=6`. MadGraph seed `161804` (banner). Pythia seed `161805`.
-- [original lhe](../production_runs/ew_wmwmjj_manual/Events/run_01/unweighted_events.lhe.gz) · [banner](../production_runs/ew_wmwmjj_manual/Events/run_01/run_01_tag_1_banner.txt) · [shower lhe](../production_runs/ew_wmwmjj_manual_analysis_seed161805/ew_wmwmjj_10000_format_corrected.lhe.gz) · [shower card](../production_runs/ew_wmwmjj_manual_analysis_seed161805/cards/pythia8.cmd) · [shower log](../production_runs/ew_wmwmjj_manual_analysis_seed161805/shower/shower.log) · [hepmc](../production_runs/ew_wmwmjj_manual_analysis_seed161805/shower/ew_wmwmjj_10000_pythia8317.hepmc) · [root](../production_runs/ew_wmwmjj_manual_analysis_seed161805/analysis/ew_minus_lifetime.root) · [validation](../production_runs/ew_wmwmjj_manual_analysis_seed161805/README.md).
+- original lhe (local archive: `production_runs/ew_wmwmjj_manual/Events/run_01/unweighted_events.lhe.gz`) · [banner](../configs/sm/ew_minus/banner.txt) · shower lhe (local archive: `production_runs/ew_wmwmjj_manual_analysis_seed161805/ew_wmwmjj_10000_format_corrected.lhe.gz`) · [shower card](../configs/sm/ew_minus/shower.cmd) · shower log (local archive: `production_runs/ew_wmwmjj_manual_analysis_seed161805/shower/shower.log`) · hepmc (local archive: `production_runs/ew_wmwmjj_manual_analysis_seed161805/shower/ew_wmwmjj_10000_pythia8317.hepmc`) · root (local archive: `production_runs/ew_wmwmjj_manual_analysis_seed161805/analysis/ew_minus_lifetime.root`) · validation (local archive: `production_runs/ew_wmwmjj_manual_analysis_seed161805/README.md`).
 
 ### QCD W⁺W⁺jj
 
 - Production `QCD=2 QED=2`; decay-combined amplitudes `QCD=2 QED=4`. MadGraph seed `42` (banner). Effective Pythia seed unverified in the retained card/log.
-- [original lhe](../sm_wpwpjj_leptonic/Events/run_04/unweighted_events.lhe.gz) · [banner](../sm_wpwpjj_leptonic/Events/run_04/run_04_tag_1_banner.txt) · [shower card](../sm_wpwpjj_leptonic/Events/run_04/tag_1_pythia8.cmd) · [shower log](../sm_wpwpjj_leptonic/Events/run_04/tag_1_pythia8.log) · [hepmc](../sm_wpwpjj_leptonic/Events/run_04/tag_1_pythia8_events.hepmc) · [root](../production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/analysis/qcd_wpwpjj_archived_run04_lifetime.root) · [validation](../production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/README.md).
+- original lhe (local archive: `sm_wpwpjj_leptonic/Events/run_04/unweighted_events.lhe.gz`) · [banner](../configs/sm/qcd_plus/banner.txt) · [shower card](../configs/sm/qcd_plus/shower.cmd) · [shower log](../configs/sm/qcd_plus/shower_settings_excerpt.txt) · hepmc (local archive: `sm_wpwpjj_leptonic/Events/run_04/tag_1_pythia8_events.hepmc`) · root (local archive: `production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/analysis/qcd_wpwpjj_archived_run04_lifetime.root`) · validation (local archive: `production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/README.md`).
 
 ### QCD W⁻W⁻jj
 
 - Production `QCD=2 QED=2`; decay-combined amplitudes `QCD=2 QED=4`. MadGraph seed `314161` (banner). Effective Pythia seed unverified in the retained card/log.
-- [original lhe](../sm_wmwmjj_leptonic/Events/run_01/unweighted_events.lhe.gz) · [banner](../sm_wmwmjj_leptonic/Events/run_01/run_01_tag_1_banner.txt) · [shower lhe](../sm_wmwmjj_leptonic/Events/run_01/shower_8317/prepared.lhe.gz) · [shower card](../sm_wmwmjj_leptonic/Events/run_01/shower_8317/production.cmd) · [shower log](../sm_wmwmjj_leptonic/Events/run_01/shower_8317/production.log) · [hepmc](../sm_wmwmjj_leptonic/Events/run_01/tag_1_pythia8_events_verified.hepmc) · [root](../production_runs/ew_wmwmjj_10000_seed161803/analysis/qcd_minus_lifetime.root) · [validation](../production_runs/ew_wmwmjj_10000_seed161803/analysis/qcd_minus_hepmc_verification.json).
+- original lhe (local archive: `sm_wmwmjj_leptonic/Events/run_01/unweighted_events.lhe.gz`) · [banner](../configs/sm/qcd_minus/banner.txt) · shower lhe (local archive: `sm_wmwmjj_leptonic/Events/run_01/shower_8317/prepared.lhe.gz`) · [shower card](../configs/sm/qcd_minus/shower.cmd) · shower log (local archive: `sm_wmwmjj_leptonic/Events/run_01/shower_8317/production.log`) · hepmc (local archive: `sm_wmwmjj_leptonic/Events/run_01/tag_1_pythia8_events_verified.hepmc`) · root (local archive: `production_runs/ew_wmwmjj_10000_seed161803/analysis/qcd_minus_lifetime.root`) · [validation](../configs/sm/verification/qcd_minus_hepmc_verification.json).
 
 ## Validation and interpretation
 

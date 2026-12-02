@@ -1,6 +1,6 @@
 # Inventory snapshot
 
-[Full file inventory (compressed TSV)](FILE_INVENTORY.tsv.gz). Logical bytes from lstat; symlinks are listed without following them. Git internals, protected agent/configuration directories and new curation directories are excluded. Git-tracked files, local ignored installations and run files are otherwise included. Directory allocation from du differs from these totals.
+Full file inventory (compressed TSV) (local archive: `docs/FILE_INVENTORY.tsv.gz`). Logical bytes from lstat; symlinks are listed without following them. Git internals, protected agent/configuration directories and new curation directories are excluded. Git-tracked files, local ignored installations and run files are otherwise included. Directory allocation from du differs from these totals.
 
 | Location | Entries | Logical bytes |
 |---|---:|---:|

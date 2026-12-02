@@ -1,6 +1,6 @@
 # Historical results and regression references
 
-The active four-sample interface is [data/sm/](../data/sm/), indexed in
+The active four-sample interface is data/sm/ (local archive: `data/sm`), indexed in
 [RESULTS_INDEX.md](RESULTS_INDEX.md). All original files remain in place.
 Historical means outside the active interface, not disposable. No event or
 ROOT file was deleted, moved or regenerated during this organization.
@@ -49,7 +49,7 @@ cards, original LHE, configurations, integrity checks and historical snapshots
 remain unchanged. The successful one-event formatted probe is retained.
 
 The active QCD W−W− input is
-[data/sm/hepmc/qcd_minus.hepmc](../data/sm/hepmc/qcd_minus.hepmc), resolving to
+data/sm/hepmc/qcd_minus.hepmc (local archive: `data/sm/hepmc/qcd_minus.hepmc`), resolving to
 `sm_wmwmjj_leptonic/Events/run_01/tag_1_pythia8_events_verified.hepmc`.
 Do not substitute the retired unverified filename.
 
@@ -73,8 +73,8 @@ and historical records, not a new event analysis.
 | Repository-relative path | Bytes | Purpose / dependency | Disposition |
 |---|---:|---|---|
 | `particle_level.root` | 13,186 | Empty analysis output: 0 analyzed / 0 selected; all histogram bins zero; sample unidentified | Retired 2026-11-20; no scientific data to replace; use the four canonical references |
-| `wmwm_particle_level.root` | 34,760 | QCD W−W−: 10,000 analyzed / 291 selected; stored physics payload identical to canonical QCD− | Retired 2026-11-20; replacement: [data/sm/root/qcd_minus.root](../data/sm/root/qcd_minus.root) |
-| `wpwp_lifetime_comparison.root` | 37,713 | QCD W+W+: 10,000 analyzed / 339 selected; stored physics payload identical to canonical QCD+ (not EW+) | Retired 2026-11-20; replacement: [data/sm/root/qcd_plus.root](../data/sm/root/qcd_plus.root) |
+| `wmwm_particle_level.root` | 34,760 | QCD W−W−: 10,000 analyzed / 291 selected; stored physics payload identical to canonical QCD− | Retired 2026-11-20; replacement: [data/sm/root/qcd_minus.root](../results/datasets/qcd_minus.root) |
+| `wpwp_lifetime_comparison.root` | 37,713 | QCD W+W+: 10,000 analyzed / 339 selected; stored physics payload identical to canonical QCD+ (not EW+) | Retired 2026-11-20; replacement: [data/sm/root/qcd_plus.root](../results/datasets/qcd_plus.root) |
 | `archive/particle_level_snapshot/particle_level.root` (originally `analysis/particle_level.root`) | 36,661 | Historical QCD+ output: 10,000 analyzed / 339 selected; older definition, without event_index | Archived unchanged; pairing with archived executable unverified |
 | `build/particle_level.root` | 10,838 | Historical build-directory output; source/input identity unknown | Hold for read-only metadata identification |
 | `production_runs/ew_wpwpjj_pilot_1000_seed271828/shower_particle_level_audit/ew_wpwp_1000_seed271828_lifetime.root` | 29,734 | EW+ pilot: 1,000 analyzed, 209 selected; retain with pilot records | Retain scientific/regression evidence |
@@ -207,11 +207,11 @@ Archive notes:
 
 - [LHE study](../archive/lhe_study/README.md): source plus seven nonempty
   plots. Original plotting input identity and exact replay remain unverified.
-- [Reader diagnostics](../archive/lhe_reader_diagnostics/README.md): sources,
+- Reader diagnostics (local archive: `archive/lhe_reader_diagnostics/README.md`): sources,
   fixtures and format diff. stream_test.cpp still reads
   `../sm_wpwpjj_leptonic/Events/run_01/unweighted_events.lhe`; that path is
   invalid from its new directory. Historical source was not rewritten.
-- [Particle-level snapshot](../archive/particle_level_snapshot/README.md):
+- Particle-level snapshot (local archive: `archive/particle_level_snapshot/README.md`):
   historical binary and older QCD+ ROOT. No claim is made that this binary
   produced this ROOT. The files are not canonical SM references.
 

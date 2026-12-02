@@ -66,7 +66,7 @@ with the existing hep interpreter. Choose a fresh output directory to
 keep these exports intact.
 
 ```bash
-cd /home/naris/projects/collider_to_cosmos
+cd "$PROJECT_ROOT"
 "$HOME/miniforge3/envs/hep/bin/python" -B scripts/plot_physics_gallery.py --output results/physics_gallery_replot
 ```
 

@@ -1,1 +1,0 @@
-../../production_runs/ew_wpwpjj_50000_seed314159/supervisor_10k/prepare_lhe.py

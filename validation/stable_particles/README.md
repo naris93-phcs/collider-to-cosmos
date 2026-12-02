@@ -31,14 +31,14 @@ decays and globally for the two collections. No momentum adjustments are made.
 
 ## Commands executed
 
-Working directory for all commands: /home/naris/projects/collider_to_cosmos.
+Working directory for all commands: $PROJECT_ROOT.
 The directory was absent before creation; no pre-existing files were replaced.
 
 ```bash
 mkdir -p validation
 mkdir validation/stable_particles
-g++ -std=c++17 -O2 -Wall -Wextra -I MG5_aMC_v3_8_0/HEPTools/hepmc/include -I MG5_aMC_v3_8_0/HEPTools/pythia8/include validation/stable_particles/diagnostic.cpp -L MG5_aMC_v3_8_0/HEPTools/hepmc/lib -L MG5_aMC_v3_8_0/HEPTools/pythia8/lib -Wl,-rpath,/home/naris/projects/collider_to_cosmos/MG5_aMC_v3_8_0/HEPTools/hepmc/lib -Wl,-rpath,/home/naris/projects/collider_to_cosmos/MG5_aMC_v3_8_0/HEPTools/pythia8/lib -lHepMC -lpythia8 -o validation/stable_particles/diagnostic > validation/stable_particles/build.log 2>&1
-env PYTHIA8DATA=/home/naris/projects/collider_to_cosmos/MG5_aMC_v3_8_0/HEPTools/pythia8/share/Pythia8/xmldoc validation/stable_particles/diagnostic sm_wpwpjj_leptonic/Events/run_04/tag_1_pythia8_events.hepmc MG5_aMC_v3_8_0/HEPTools/pythia8/share/Pythia8/xmldoc > validation/stable_particles/results.txt 2>&1
+g++ -std=c++17 -O2 -Wall -Wextra -I MG5_aMC_v3_8_0/HEPTools/hepmc/include -I MG5_aMC_v3_8_0/HEPTools/pythia8/include validation/stable_particles/diagnostic.cpp -L MG5_aMC_v3_8_0/HEPTools/hepmc/lib -L MG5_aMC_v3_8_0/HEPTools/pythia8/lib -Wl,-rpath,$PROJECT_ROOT/MG5_aMC_v3_8_0/HEPTools/hepmc/lib -Wl,-rpath,$PROJECT_ROOT/MG5_aMC_v3_8_0/HEPTools/pythia8/lib -lHepMC -lpythia8 -o validation/stable_particles/diagnostic > validation/stable_particles/build.log 2>&1
+env PYTHIA8DATA=$PROJECT_ROOT/MG5_aMC_v3_8_0/HEPTools/pythia8/share/Pythia8/xmldoc validation/stable_particles/diagnostic sm_wpwpjj_leptonic/Events/run_04/tag_1_pythia8_events.hepmc MG5_aMC_v3_8_0/HEPTools/pythia8/share/Pythia8/xmldoc > validation/stable_particles/results.txt 2>&1
 ```
 
 Do not rerun these redirections over the preserved outputs. For independent

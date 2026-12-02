@@ -1,0 +1,593 @@
+{
+  "status": "Preliminary ATLAS-inspired particle-level results",
+  "process": "pp > H5++ > jj l+ nu l+ nu (direct e/mu, resonant GM signal, LO EW)",
+  "sqrt_s_gev": 13000,
+  "path_base": "Repository root (including SHA256SUMS)",
+  "cutflow_source": "Reconstructed from the stored ROOT h_cutflow. Final bins checked against fiducial_events using PyROOT 6.40.04.",
+  "generator_cross_section_source": "MGGenerationInfo integrated weight (pb) from each run banner, preserving all recorded digits",
+  "generator_integration_error_source": "XERRUP (pb) in the single process row of each original LHE <init>",
+  "generator_cut_units": "ptj, ptl, mmjj, mmll and misset in GeV. etaj, etal, drjj, drll, drjl and bwcutoff are dimensionless. Full cut settings are in each banner.",
+  "nominal_weights": "All 10000 LHE XWGTUP and HepMC Weight records are positive and equal within each sample. LHE event_norm=average. The HepMC Weight_MERGING=0.000 slot repeats the average to floating-point precision. Use banner cross section divided by 10000 for each nominal event contribution.",
+  "normalization": "Count efficiency A=N_selected/N_generated. Binomial MC selection error sqrt(A*(1-A)/N_generated). Fiducial rate is sigma_gen*A. Propagate integration as A*delta_sigma_gen, separately from sigma_gen*delta_A.",
+  "common_caveats": [
+    "Prompt-lepton classification and dressing-photon eligibility use generator-history approximations.",
+    "ATLAS fiducial validation, including MET, truth objects and generation-cut stability, remains open.",
+    "Uncertainties exclude systematic variations. The exact analysis build provenance remains unverified."
+  ],
+  "samples": {
+    "gm_150": {
+      "run": "run_03",
+      "tag": "tag_2",
+      "mass_gev": 150,
+      "banner_mass_gev": 149.9994,
+      "sin_theta_h": 0.1,
+      "tan_theta_h": 0.100504,
+      "analysis_mode": "lifetime",
+      "lepton_mode": "prompt",
+      "generator_cuts": {
+        "ptj": 10.0,
+        "ptl": 5.0,
+        "etaj": 6.0,
+        "etal": 3.5,
+        "drjj": 0.2,
+        "drll": 0.0,
+        "drjl": 0.0,
+        "mmjj": 0.0,
+        "mmll": 0.0,
+        "misset": 0.0,
+        "bwcutoff": 15.0
+      },
+      "qnumbers_1_2_3_4": {
+        "253": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "255": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "256": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "artifacts": {
+        "root": "production_runs/gm_h5pp_leptonic/Events/run_03/gm_h5pp_150_relaxed_lifetime_prompt.root",
+        "hepmc": "production_runs/gm_h5pp_leptonic/Events/run_03/tag_2_pythia8_events.hepmc",
+        "lhe": "production_runs/gm_h5pp_leptonic/Events/run_03/unweighted_events.lhe.gz",
+        "banner": "production_runs/gm_h5pp_leptonic/Events/run_03/run_03_tag_2_banner.txt",
+        "shower_card": "production_runs/gm_h5pp_leptonic/Events/run_03/tag_2_pythia8.cmd",
+        "shower_log": "production_runs/gm_h5pp_leptonic/Events/run_03/tag_2_pythia8.log"
+      },
+      "workspace_links": {
+        "root": "thesis_workspace/samples/root/gm_150.root",
+        "hepmc": "thesis_workspace/samples/hepmc/gm_150.hepmc"
+      },
+      "generated": 10000,
+      "selected": 724,
+      "generator_sigma_pb": "0.0015479862773943552",
+      "integration_error_pb": "0.000003732074",
+      "mg5_seed": 33,
+      "pythia_seed": 150102,
+      "hepmc_events": 10000,
+      "hepmc_numbering_sequence_sizes": [
+        834,
+        834,
+        834,
+        834,
+        833,
+        833,
+        833,
+        833,
+        833,
+        833,
+        833,
+        833
+      ],
+      "selected_tree_event_index": "Unique one-based read indices in the range [1, generated]",
+      "hepmc_nominal_weight": 0.0015479863,
+      "hepmc_merging_slot_values": [
+        0.0015479863000000002
+      ],
+      "lhe_nominal_weight": 0.0015479863,
+      "caveats": [
+        "Historical QNUMBERS encode charged scalars as neutral and self-conjugate. The impact on the showered sample and selection is unresolved."
+      ]
+    },
+    "gm_300": {
+      "run": "run_04",
+      "tag": "tag_2",
+      "mass_gev": 300,
+      "banner_mass_gev": 300.0,
+      "sin_theta_h": 0.1,
+      "tan_theta_h": 0.100504,
+      "analysis_mode": "lifetime",
+      "lepton_mode": "prompt",
+      "generator_cuts": {
+        "ptj": 10.0,
+        "ptl": 5.0,
+        "etaj": 6.0,
+        "etal": 3.5,
+        "drjj": 0.2,
+        "drll": 0.0,
+        "drjl": 0.0,
+        "mmjj": 0.0,
+        "mmll": 0.0,
+        "misset": 0.0,
+        "bwcutoff": 15.0
+      },
+      "qnumbers_1_2_3_4": {
+        "253": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "255": [
+          6,
+          1,
+          1,
+          1
+        ],
+        "256": [
+          3,
+          1,
+          1,
+          1
+        ]
+      },
+      "artifacts": {
+        "root": "production_runs/gm_h5pp_leptonic/Events/run_04/gm_h5pp_300_relaxed_lifetime_prompt.root",
+        "hepmc": "production_runs/gm_h5pp_leptonic/Events/run_04/tag_2_pythia8_events.hepmc",
+        "lhe": "production_runs/gm_h5pp_leptonic/Events/run_04/unweighted_events.lhe.gz",
+        "banner": "production_runs/gm_h5pp_leptonic/Events/run_04/run_04_tag_2_banner.txt",
+        "shower_card": "production_runs/gm_h5pp_leptonic/Events/run_04/tag_2_pythia8.cmd",
+        "shower_log": "production_runs/gm_h5pp_leptonic/Events/run_04/tag_2_pythia8.log"
+      },
+      "workspace_links": {
+        "root": "thesis_workspace/samples/root/gm_300.root",
+        "hepmc": "thesis_workspace/samples/hepmc/gm_300.hepmc"
+      },
+      "generated": 10000,
+      "selected": 1765,
+      "generator_sigma_pb": "0.0006003930235565036",
+      "integration_error_pb": "0.000001810231",
+      "mg5_seed": 39,
+      "pythia_seed": 150102,
+      "hepmc_events": 10000,
+      "hepmc_numbering_sequence_sizes": [
+        834,
+        834,
+        834,
+        834,
+        833,
+        833,
+        833,
+        833,
+        833,
+        833,
+        833,
+        833
+      ],
+      "selected_tree_event_index": "Unique one-based read indices in the range [1, generated]",
+      "hepmc_nominal_weight": 0.00060039302,
+      "hepmc_merging_slot_values": [
+        0.0006003930200000001,
+        0.00060039302
+      ],
+      "lhe_nominal_weight": 0.00060039302,
+      "caveats": [
+        "QNUMBERS corrected for PDG 253, 255 and 256.",
+        "Run history reports that the LHAPDF Python interface failure prevented systematics calculation. No matching diagnostic log was located and the preserved LHE contains no alternative systematic weights."
+      ]
+    },
+    "gm_450": {
+      "run": "run_05",
+      "tag": "tag_2",
+      "mass_gev": 450,
+      "sin_theta_h": 0.1,
+      "tan_theta_h": 0.10050378152592121,
+      "analysis_mode": "lifetime",
+      "lepton_mode": "prompt",
+      "generated": 10000,
+      "selected": 2290,
+      "generator_sigma_pb": "0.00030783908199475297",
+      "integration_error_pb": "8.854760E-7",
+      "mg5_seed": 45,
+      "banner_mass_gev": 449.9999019324701,
+      "banner_width_gev": 0.242202260893385,
+      "lhe_nominal_weight": 0.00030783908,
+      "lhe_events": 10000,
+      "hepmc_events": 10000,
+      "hepmc_nominal_weight": 0.00030783908,
+      "hepmc_merging_slot_values": [
+        0.00030783908
+      ],
+      "hepmc_numbering_sequence_sizes": [
+        834,
+        834,
+        834,
+        834,
+        833,
+        833,
+        833,
+        833,
+        833,
+        833,
+        833,
+        833
+      ],
+      "generator_cuts": {
+        "ptj": 10.0,
+        "ptl": 5.0,
+        "etaj": 6.0,
+        "etal": 3.5,
+        "drjj": 0.2,
+        "drll": 0.0,
+        "drjl": 0.0,
+        "mmjj": 0.0,
+        "mmll": 0.0,
+        "misset": 0.0,
+        "bwcutoff": 15.0
+      },
+      "qnumbers_1_2_3_4": {
+        "253": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "255": [
+          6,
+          1,
+          1,
+          1
+        ],
+        "256": [
+          3,
+          1,
+          1,
+          1
+        ]
+      },
+      "pythia_seed": 150102,
+      "gmcalc": {
+        "version": "1.5.3",
+        "inputset": 6,
+        "inputs": [
+          125,
+          450,
+          0.1,
+          0.12,
+          -1.5,
+          1.5,
+          -0.48,
+          10
+        ],
+        "h5pp_to_ww_br": 1,
+        "point_validation": "tools/gmcalc/gmcalc1.5.3/benchmarks/m450/point_validation.log"
+      },
+      "artifacts": {
+        "root": "production_runs/gm_h5pp_leptonic/Events/run_05/gm_h5pp_450_relaxed_lifetime_prompt.root",
+        "hepmc": "production_runs/gm_h5pp_leptonic/Events/run_05/tag_2_pythia8_events.hepmc",
+        "banner": "production_runs/gm_h5pp_leptonic/Events/run_05/run_05_tag_2_banner.txt",
+        "lhe": "production_runs/gm_h5pp_leptonic/Events/run_05/unweighted_events.lhe.gz",
+        "shower_card": "production_runs/gm_h5pp_leptonic/Events/run_05/tag_2_pythia8.cmd",
+        "shower_log": "production_runs/gm_h5pp_leptonic/Events/run_05/tag_2_pythia8.log",
+        "analysis_log": "production_runs/gm_h5pp_leptonic/Events/run_05/particle_level.log",
+        "event_validation": "production_runs/gm_h5pp_leptonic/Events/run_05/event_validation.json",
+        "param_card": "tools/gmcalc/gmcalc1.5.3/benchmarks/m450/param_card_m450.dat",
+        "card_validation": "tools/gmcalc/gmcalc1.5.3/benchmarks/m450/card_validation.log",
+        "madgraph_log": "production_runs/gm_h5pp_leptonic/Events/run_05/madgraph.log"
+      },
+      "analysis_executable": {
+        "path": "build/particle_level",
+        "sha256": "47aa8009d43c4d4090d965cf0a526e9f93b0679cb04505aae0b2155fbc2c084f",
+        "arguments": [
+          "lifetime",
+          "production_runs/gm_h5pp_leptonic/Events/run_05/tag_2_pythia8_events.hepmc",
+          "production_runs/gm_h5pp_leptonic/Events/run_05/gm_h5pp_450_relaxed_lifetime_prompt.root",
+          "prompt"
+        ]
+      },
+      "workspace_links": {
+        "root": "thesis_workspace/samples/root/gm_450.root",
+        "hepmc": "thesis_workspace/samples/hepmc/gm_450.hepmc"
+      },
+      "selected_tree_event_index": "Unique one-based read indices in the range [1, generated]",
+      "pythia_version": "8.317",
+      "caveats": [
+        "GMCALC nolt omits LoopTools-dependent radiative modes.",
+        "Restricted SM inputs give a UFO-derived H5++ mass about 0.00010 GeV below 450 GeV.",
+        "Preliminary ATLAS-inspired selection. Generation-cut stability and fiducial object validation remain open.",
+        "Pythia reported SLHA particle-table notices and shower retries. The executed shower log identifies Pythia 8.317.",
+        "MadGraph could not access the LHAPDF Python interface for systematics. The exported rates use nominal weights."
+      ]
+    },
+    "gm_600": {
+      "run": "run_06",
+      "tag": "tag_2",
+      "mass_gev": 600,
+      "sin_theta_h": 0.1,
+      "tan_theta_h": 0.10050378152592121,
+      "analysis_mode": "lifetime",
+      "lepton_mode": "prompt",
+      "generated": 10000,
+      "selected": 2712,
+      "generator_sigma_pb": "0.00017800357107542977",
+      "integration_error_pb": "6.098831E-7",
+      "mg5_seed": 600051,
+      "banner_mass_gev": 599.9998533063491,
+      "banner_width_gev": 0.6248205469411995,
+      "lhe_nominal_weight": 0.00017800357,
+      "lhe_events": 10000,
+      "hepmc_events": 10000,
+      "hepmc_nominal_weight": 0.00017800357000000004,
+      "hepmc_merging_slot_values": [
+        0.00017800357000000004
+      ],
+      "hepmc_numbering_sequence_sizes": [
+        834,
+        834,
+        834,
+        834,
+        833,
+        833,
+        833,
+        833,
+        833,
+        833,
+        833,
+        833
+      ],
+      "generator_cuts": {
+        "ptj": 10.0,
+        "ptl": 5.0,
+        "etaj": 6.0,
+        "etal": 3.5,
+        "drjj": 0.2,
+        "drll": 0.0,
+        "drjl": 0.0,
+        "mmjj": 0.0,
+        "mmll": 0.0,
+        "misset": 0.0,
+        "bwcutoff": 15.0
+      },
+      "qnumbers_1_2_3_4": {
+        "253": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "255": [
+          6,
+          1,
+          1,
+          1
+        ],
+        "256": [
+          3,
+          1,
+          1,
+          1
+        ]
+      },
+      "pythia_seed": 150102,
+      "gmcalc": {
+        "version": "1.5.3",
+        "inputset": 6,
+        "inputs": [
+          125,
+          600,
+          0.1,
+          0.12,
+          -1.5,
+          1.5,
+          -0.48,
+          10
+        ],
+        "h5pp_to_ww_br": 1,
+        "point_validation": "tools/gmcalc/gmcalc1.5.3/benchmarks/m600/point_validation.log"
+      },
+      "artifacts": {
+        "root": "production_runs/gm_h5pp_leptonic/Events/run_06/gm_h5pp_600_relaxed_lifetime_prompt.root",
+        "hepmc": "production_runs/gm_h5pp_leptonic/Events/run_06/tag_2_pythia8_events.hepmc",
+        "banner": "production_runs/gm_h5pp_leptonic/Events/run_06/run_06_tag_2_banner.txt",
+        "lhe": "production_runs/gm_h5pp_leptonic/Events/run_06/unweighted_events.lhe.gz",
+        "shower_card": "production_runs/gm_h5pp_leptonic/Events/run_06/tag_2_pythia8.cmd",
+        "shower_log": "production_runs/gm_h5pp_leptonic/Events/run_06/tag_2_pythia8.log",
+        "analysis_log": "production_runs/gm_h5pp_leptonic/Events/run_06/particle_level.log",
+        "event_validation": "production_runs/gm_h5pp_leptonic/Events/run_06/event_validation.json",
+        "param_card": "tools/gmcalc/gmcalc1.5.3/benchmarks/m600/param_card_m600.dat",
+        "card_validation": "tools/gmcalc/gmcalc1.5.3/benchmarks/m600/card_validation.log",
+        "madgraph_log": "production_runs/gm_h5pp_leptonic/Events/run_06/madgraph.log",
+        "run_card": "tools/gmcalc/gmcalc1.5.3/benchmarks/m600/run_card.dat"
+      },
+      "analysis_executable": {
+        "path": "build/particle_level",
+        "sha256": "47aa8009d43c4d4090d965cf0a526e9f93b0679cb04505aae0b2155fbc2c084f",
+        "arguments": [
+          "lifetime",
+          "production_runs/gm_h5pp_leptonic/Events/run_06/tag_2_pythia8_events.hepmc",
+          "production_runs/gm_h5pp_leptonic/Events/run_06/gm_h5pp_600_relaxed_lifetime_prompt.root",
+          "prompt"
+        ]
+      },
+      "workspace_links": {
+        "root": "thesis_workspace/samples/root/gm_600.root",
+        "hepmc": "thesis_workspace/samples/hepmc/gm_600.hepmc"
+      },
+      "selected_tree_event_index": "Unique one-based read indices in the range [1, generated]",
+      "pythia_version": "8.317",
+      "analysis_diagnostics": {
+        "met_mean_gev": 8.3232e-07,
+        "met_max_gev": 0.000769095,
+        "met_events_above_1mev": 0,
+        "prompt_candidates": 20000,
+        "prompt_only_candidates": 253,
+        "directW_only_candidates": 0,
+        "prompt_directW_candidate_difference_events": 251,
+        "assigned_prompt_like_photons": 10325,
+        "rejected_hadron_ancestry_photons": 1563,
+        "dressing_final_migrations": 0,
+        "ghosted_bottom_hadrons": 1048,
+        "events_with_tagged_bjets": 105,
+        "events_vetoed_after_lepton_met": 89
+      },
+      "caveats": [
+        "GMCALC nolt omits LoopTools-dependent radiative modes.",
+        "Restricted SM inputs give a UFO-derived H5++ mass of 599.999853306 GeV.",
+        "Preliminary ATLAS-inspired selection. Generation-cut stability and fiducial object validation remain open.",
+        "Pythia reported SLHA particle-table notices and shower retries. The executed shower log identifies Pythia 8.317.",
+        "MadGraph could not access the LHAPDF Python interface for systematics. The exported rates use nominal weights."
+      ]
+    },
+    "gm_750": {
+      "run": "run_07",
+      "tag": "tag_2",
+      "mass_gev": 750,
+      "sin_theta_h": 0.1,
+      "tan_theta_h": 0.10050378152592121,
+      "analysis_mode": "lifetime",
+      "lepton_mode": "prompt",
+      "generated": 10000,
+      "selected": 2800,
+      "generator_sigma_pb": "0.0001090696712237015",
+      "integration_error_pb": "4.613528E-7",
+      "mg5_seed": 750057,
+      "banner_mass_gev": 749.9998074122759,
+      "banner_width_gev": 1.2693638611529707,
+      "lhe_nominal_weight": 0.00010906967,
+      "lhe_events": 10000,
+      "hepmc_events": 10000,
+      "hepmc_nominal_weight": 0.00010906967,
+      "hepmc_merging_slot_values": [
+        0.00010906967,
+        0.00010906967000000002
+      ],
+      "hepmc_numbering_sequence_sizes": [
+        834,
+        834,
+        834,
+        834,
+        833,
+        833,
+        833,
+        833,
+        833,
+        833,
+        833,
+        833
+      ],
+      "generator_cuts": {
+        "ptj": 10.0,
+        "ptl": 5.0,
+        "etaj": 6.0,
+        "etal": 3.5,
+        "drjj": 0.2,
+        "drll": 0.0,
+        "drjl": 0.0,
+        "mmjj": 0.0,
+        "mmll": 0.0,
+        "misset": 0.0,
+        "bwcutoff": 15.0
+      },
+      "qnumbers_1_2_3_4": {
+        "253": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "255": [
+          6,
+          1,
+          1,
+          1
+        ],
+        "256": [
+          3,
+          1,
+          1,
+          1
+        ]
+      },
+      "pythia_seed": 150102,
+      "gmcalc": {
+        "version": "1.5.3",
+        "inputset": 6,
+        "inputs": [
+          125,
+          750,
+          0.1,
+          0.12,
+          -1.5,
+          1.5,
+          -0.48,
+          10
+        ],
+        "h5pp_to_ww_br": 1,
+        "point_validation": "tools/gmcalc/gmcalc1.5.3/benchmarks/m750/point_validation.log"
+      },
+      "artifacts": {
+        "root": "production_runs/gm_h5pp_leptonic/Events/run_07/gm_h5pp_750_relaxed_lifetime_prompt.root",
+        "hepmc": "production_runs/gm_h5pp_leptonic/Events/run_07/tag_2_pythia8_events.hepmc",
+        "banner": "production_runs/gm_h5pp_leptonic/Events/run_07/run_07_tag_2_banner.txt",
+        "lhe": "production_runs/gm_h5pp_leptonic/Events/run_07/unweighted_events.lhe.gz",
+        "shower_card": "production_runs/gm_h5pp_leptonic/Events/run_07/tag_2_pythia8.cmd",
+        "shower_log": "production_runs/gm_h5pp_leptonic/Events/run_07/tag_2_pythia8.log",
+        "analysis_log": "production_runs/gm_h5pp_leptonic/Events/run_07/particle_level.log",
+        "event_validation": "production_runs/gm_h5pp_leptonic/Events/run_07/event_validation.json",
+        "param_card": "tools/gmcalc/gmcalc1.5.3/benchmarks/m750/param_card_m750.dat",
+        "card_validation": "tools/gmcalc/gmcalc1.5.3/benchmarks/m750/card_validation.log",
+        "madgraph_log": "production_runs/gm_h5pp_leptonic/Events/run_07/madgraph.log",
+        "run_card": "tools/gmcalc/gmcalc1.5.3/benchmarks/m750/run_card.dat"
+      },
+      "analysis_executable": {
+        "path": "build/particle_level",
+        "sha256": "47aa8009d43c4d4090d965cf0a526e9f93b0679cb04505aae0b2155fbc2c084f",
+        "arguments": [
+          "lifetime",
+          "production_runs/gm_h5pp_leptonic/Events/run_07/tag_2_pythia8_events.hepmc",
+          "production_runs/gm_h5pp_leptonic/Events/run_07/gm_h5pp_750_relaxed_lifetime_prompt.root",
+          "prompt"
+        ]
+      },
+      "workspace_links": {
+        "root": "thesis_workspace/samples/root/gm_750.root",
+        "hepmc": "thesis_workspace/samples/hepmc/gm_750.hepmc"
+      },
+      "selected_tree_event_index": "Unique one-based read indices in the range [1, generated]",
+      "pythia_version": "8.317",
+      "analysis_diagnostics": {
+        "met_mean_gev": 9.84051e-07,
+        "met_max_gev": 0.00250191,
+        "met_events_above_1mev": 1,
+        "prompt_candidates": 20000,
+        "prompt_only_candidates": 252,
+        "directW_only_candidates": 0,
+        "prompt_directW_candidate_difference_events": 251,
+        "assigned_prompt_like_photons": 10634,
+        "rejected_hadron_ancestry_photons": 1577,
+        "dressing_final_migrations": 2,
+        "ghosted_bottom_hadrons": 1118,
+        "events_with_tagged_bjets": 112,
+        "events_vetoed_after_lepton_met": 85
+      },
+      "caveats": [
+        "GMCALC nolt omits LoopTools-dependent radiative modes.",
+        "Restricted SM inputs give a UFO-derived H5++ mass of 749.999807412 GeV.",
+        "Preliminary ATLAS-inspired selection. Generation-cut stability and fiducial object validation remain open.",
+        "Pythia reported SLHA particle-table notices and shower retries. The executed shower log identifies Pythia 8.317.",
+        "MadGraph could not access the LHAPDF Python interface for systematics. The exported rates use nominal weights."
+      ]
+    }
+  }
+}

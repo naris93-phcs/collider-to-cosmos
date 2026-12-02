@@ -1,150 +1,337 @@
-<div align="center">
+<p align="center">   <img src="assets/collider_to_cosmos_banner.png" alt="Collider to Cosmos — artistic illustration of the connection between particle physics and cosmology" width="100%"> </p>
 
-<img src="docs/assets/collider-to-cosmos.svg" alt="Collider to Cosmos — from particle collisions to the early Universe" width="100%" />
+<p align="center"><em>Conceptual artwork illustrating the research themes.</em></p>
 
-# Collider to Cosmos
+<h1 align="center">Collider to Cosmos</h1>
 
-### Same-sign W-boson scattering · Extended Higgs sectors · Electroweak phase transition
+<p align="center">
+ <b>From Collider Physics to the Early Universe</b><br>
+ Same-Sign W-Boson Scattering · Extended Higgs Sectors · Electroweak Phase Transition
+</p>
 
-**MSc research project in experimental particle physics**
+<p align="center">
+ <img src="https://img.shields.io/badge/Release-v0.3.0-0891b2" alt="Release">
+ <img src="https://img.shields.io/badge/C%2B%2B-17-00599C" alt="C++17">
+ <img src="https://img.shields.io/badge/ROOT-Data%20Analysis-3776AB" alt="ROOT">
+ <img src="https://img.shields.io/badge/Collision%20Energy-13%20TeV-0f766e" alt="Collision energy">
+ <img src="https://img.shields.io/badge/Research-Ongoing-d97706" alt="Research status">
+</p>
 
-![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus) ![ROOT](https://img.shields.io/badge/ROOT-Data%20Analysis-3776AB) ![MadGraph](https://img.shields.io/badge/MadGraph5-aMC%40NLO-7145A0) ![Pythia](https://img.shields.io/badge/Pythia-8.317-orange) ![FastJet](https://img.shields.io/badge/FastJet-jet%20clustering-00897B) ![Status](https://img.shields.io/badge/Research-In%20progress-yellow)
+---
 
-[Physics motivation](#physics-motivation) · [Pipeline](#simulation-and-analysis-pipeline) · [Results](#preliminary-results) · [Roadmap](#research-roadmap) · [Reproduce](#build-and-run)
+## Research Overview
 
-</div>
+How can measurements at particle colliders constrain the physics of the early Universe?
 
-## Physics motivation
+**Collider to Cosmos** is a computational particle physics research project investigating the connection between same-sign vector boson scattering, extended Higgs sectors and the electroweak phase transition.
 
-How can measurements of electroweak interactions at the Large Hadron Collider inform our understanding of the Higgs sector and, ultimately, the early Universe?
+The project establishes a Standard Model particle-level baseline for same-sign WW scattering and extends the analysis to the Georgi–Machacek model, focusing on the phenomenology of the doubly charged Higgs boson.
 
-This project investigates same-sign W-boson scattering in proton–proton collisions at **13 TeV**, starting from Standard Model particle-level predictions and extending to the custodially symmetric Georgi–Machacek (GM) model. Its long-term objective is to connect collider constraints on extended Higgs sectors to the electroweak phase transition.
+The long-term objective is to translate collider sensitivity into constraints on extended scalar sectors and investigate their implications for electroweak symmetry breaking in the early Universe.
+
+Developed as part of an MSc thesis in Subatomic Physics at Aristotle University of Thessaloniki.
+
+## Research at a Glance
+
+| Analyzed MC events | Independent sample definitions | Collision energy |
+| :----------------: | :----------------------------: | :--------------: |
+|     **90,000**     |              **9**             |    **13 TeV**    |
+
+| GM mass benchmarks | Kinematic observables | Benchmark mass range |
+| :----------------: | :-------------------: | :------------------: |
+|        **5**       |         **8**         |    **150–750 GeV**   |
+
+The current release includes four Standard Model samples, five Georgi–Machacek benchmarks, portable selected-event ROOT datasets and reproducible plotting workflows.
+
+All results are preliminary and obtained at particle level.
+
+## Physics Framework
+
+### Standard Model Vector Boson Scattering
+
+Same-sign WW scattering provides a sensitive probe of the electroweak sector and the mechanism of electroweak symmetry breaking.
+
+The analysis considers leptonic final states:
 
 $$
-pp \rightarrow W^{\pm}W^{\pm}jj \rightarrow \ell^{\pm}\nu\,\ell^{\pm}\nu\,jj
+pp \rightarrow W^\pm W^\pm jj
+\rightarrow \ell^\pm \nu \ell^\pm \nu jj
 $$
 
-The BSM study focuses on the doubly charged custodial-fiveplet scalar $H_5^{\pm\pm}$, which has tree-level gauge-boson couplings but no direct tree-level Yukawa couplings to fermions.
+where the charged leptons are electrons or muons, with the corresponding neutrinos or antineutrinos.
+
+Electroweak and QCD-induced production components are simulated separately for both charge channels.
+
+### Beyond the Standard Model: Georgi–Machacek
+
+The Georgi–Machacek model extends the Standard Model scalar sector through additional scalar triplets while preserving custodial symmetry at tree level in its custodially symmetric formulation.
+
+Its physical scalar spectrum contains a custodial fiveplet, including a doubly charged Higgs boson.
+
+The signal topology investigated here is
 
 $$
-pp \rightarrow H_5^{++}jj \rightarrow W^{+(\ast)}W^{+(\ast)}jj \rightarrow \ell^+\nu\,\ell^+\nu\,jj
+pp \rightarrow H_5^{++}jj
+\rightarrow W^{+(*)}W^{+(*)}jj
+\rightarrow \ell^+\nu\ell^+\nu jj.
 $$
 
-The current GM sample includes resonant electroweak production topologies with a VBS fiducial selection; it is not an exclusive VBF calculation or a complete SM+GM prediction.
+Five mass benchmarks are investigated:
 
-## Simulation and analysis pipeline
+$$
+m_5 \in \{150,300,450,600,750\}\ \mathrm{GeV}
+$$
+
+at fixed
+
+$$
+\sin\theta_H=0.1.
+$$
+
+The benchmark points were evaluated using GMCALC, including the available theoretical consistency and indirect constraint checks.
+
+The 150 GeV benchmark lies below the on-shell WW threshold, while the higher-mass benchmarks allow two on-shell W bosons.
+
+## Computational Pipeline
 
 ```mermaid
 flowchart TD
-    A[MadGraph5<br/>Matrix elements] --> B[LHE events]
-    B --> C[Pythia 8<br/>Shower and hadronization]
-    C --> D[HepMC2]
-    D --> E[C++ particle-level analysis]
-    E --> F[ROOT histograms and trees]
-    F --> G[Fiducial predictions]
-    G -. future .-> H[Collider constraints]
-    H -. future .-> I[Electroweak phase transition]
+    A["Standard Model / Georgi–Machacek"] --> B["MadGraph5_aMC@NLO"]
+    B --> C["LHE Events"]
+    C --> D["Pythia8: Shower & Hadronization"]
+    D --> E["HepMC Event Record"]
+    E --> F["C++17 Particle-Level Analysis"]
+    F --> G["FastJet Reconstruction"]
+    G --> H["Fiducial Event Selection"]
+    H --> I["ROOT Histograms & TTrees"]
+    I --> J["Cross Sections & Kinematic Distributions"]
+    J -.-> K["Statistical Inference"]
+    K -.-> L["Model Parameter Constraints"]
+    L -.-> M["Electroweak Phase Transition"]
 ```
 
-The analysis implements lifetime-based particle reconstruction, prompt-lepton ancestry classification, photon dressing, anti-kT jet clustering (R = 0.4), electron–jet overlap removal, b-hadron ghost association, missing transverse momentum and cumulative VBS selections inspired by [ATLAS JHEP 04 (2024) 026](https://arxiv.org/abs/2312.00420).
+Solid connections represent the implemented computational workflow. Dashed connections represent planned research stages.
 
-## Preliminary results
+### Analysis Features
 
-### Standard Model baseline
+- Particle-level event reconstruction.
+- Dressed charged leptons.
+- Photon ancestry filtering.
+- Anti-kT jet clustering with R = 0.4.
+- Lepton–jet overlap removal.
+- Heavy-flavour jet identification through ghost association.
+- Neutrino-based missing transverse momentum.
+- ATLAS-inspired fiducial selections.
+- Cumulative cutflows and event-selection efficiencies.
+- ROOT-based normalized and differential distributions.
+- Benchmark provenance and SHA-256 integrity checks.
 
-| Channel | Generated | Selected | Acceptance |
-|:--|--:|--:|--:|
-| EW W⁺W⁺jj | 10,000 | 1,971 | 19.71% |
-| EW W⁻W⁻jj | 10,000 | 1,848 | 18.48% |
-| QCD W⁺W⁺jj | 10,000 | 339 | 3.39% |
-| QCD W⁻W⁻jj | 10,000 | 291 | 2.91% |
+## Standard Model Baseline
 
-[Four-sample figure (PDF)](results/four_sample_fiducial.pdf) · [Physics gallery](results/physics_gallery/README.md) · [Cross sections](results/cross_sections.csv) · [Cutflows](results/cutflow.csv)
+Four Monte Carlo samples establish the initial Standard Model reference.
 
-### Georgi–Machacek: first benchmark
+| Production component | Analyzed events | Selected events | Efficiency | Fiducial cross section [fb] |
+| -------------------- | --------------: | --------------: | ---------: | --------------------------: |
+| EW W⁺W⁺jj            |          10,000 |           1,971 |     19.71% |                    2.054917 |
+| EW W⁻W⁻jj            |          10,000 |           1,848 |     18.48% |                    0.753366 |
+| QCD W⁺W⁺jj           |          10,000 |             339 |      3.39% |                    0.303440 |
+| QCD W⁻W⁻jj           |          10,000 |             291 |      2.91% |                    0.112634 |
 
-| Parameter / observable | Value |
-|:--|--:|
-| H₅⁺⁺ mass | 150 GeV |
-| sin θH | 0.1 |
-| Generated events | 10,000 |
-| Selected events (general prompt mode) | 1,111 |
-| Fiducial acceptance | 11.11% |
-| Generator cross section | 0.9597 fb |
-| Preliminary fiducial cross section | 0.10662 fb |
+The EW positive-charge sample is an analyzed subset of a 50,000-event parent production.
 
-A dedicated ancestry audit identified a generator-record-dependent selection bias: the original classifier required explicitly recorded hard W ancestors. The updated prompt classifier recovers the expected 20,000 lepton candidates in the GM sample, increasing selected events from 779 to 1,111, while preserving the SM EW+ baseline exactly at candidate level.
+These are separately simulated production components, not a complete experimental background prediction.
 
-[Prompt-lepton validation](validation/prompt_lepton/README.md) · [qq diagrams](gm_h5pp_diagrams.pdf) · [q–antiquark diagrams](gm_h5pp_diagrams_qqbar.pdf)
+## Georgi–Machacek Mass Scan
 
-> [!IMPORTANT]
-> These are preliminary Monte Carlo predictions, not measurements or evidence for a new particle. The EW+ absolute normalization has an unresolved +6.05% pilot/parent discrepancy. Generator-cut dependence, the full ATLAS fiducial audit, remaining SM prompt-mode checks, interference and PDF/scale uncertainties require further work. The general prompt classifier is a signal-sample approximation.
+Each benchmark contains 10,000 analyzed Monte Carlo events.
 
-## Research roadmap
+| Mass [GeV] | Selected | Efficiency [%] | Generator cross section [fb] |    Fiducial cross section [fb] |
+| ---------: | -------: | -------------: | ---------------------------: | -----------------------------: |
+|        150 |      724 |    7.24 ± 0.26 |          1.547986 ± 0.003732 | 0.112074 ± 0.004012 ± 0.000270 |
+|        300 |    1,765 |   17.65 ± 0.38 |          0.600393 ± 0.001810 | 0.105969 ± 0.002289 ± 0.000320 |
+|        450 |    2,290 |   22.90 ± 0.42 |          0.307839 ± 0.000885 | 0.070495 ± 0.001294 ± 0.000203 |
+|        600 |    2,712 |   27.12 ± 0.44 |          0.178004 ± 0.000610 | 0.048275 ± 0.000791 ± 0.000165 |
+|        750 |    2,800 |   28.00 ± 0.45 |          0.109070 ± 0.000461 | 0.030540 ± 0.000490 ± 0.000129 |
 
-- [x] SM EW and QCD same-sign WWjj samples
-- [x] C++ particle-level reconstruction and fiducial analysis
-- [x] First GM benchmark at 150 GeV
-- [x] Prompt ancestry audit and SM EW+ regression test
-- [ ] Generator-cut stability and remaining SM validation
-- [ ] GM mass scan and differential distributions
-- [ ] Collider constraints on GM parameter space
-- [ ] Connection to finite-temperature electroweak symmetry breaking
+Efficiency uncertainties are binomial Monte Carlo selection uncertainties, expressed in percentage points.
 
-## Repository guide
+For the fiducial cross sections, the first uncertainty is due to Monte Carlo selection statistics and the second is propagated from generator integration. These do not represent a complete systematic uncertainty budget.
 
-| Resource | Location |
-|:--|:--|
-| Active analyzer | [analysis/particle_level.cpp](analysis/particle_level.cpp) |
-| Lifetime reconstruction | [reconstruction.h](validation/lifetime_impact/reconstruction.h) |
-| SM input references | [data/sm/hepmc/](data/sm/hepmc/) |
-| Canonical SM ROOT references | [data/sm/root/](data/sm/root/) |
-| Generator configuration | [configs/](configs/README.md) |
-| Workflow scripts | [scripts/](scripts/README.md) |
-| Numerical results | [results/](results/) |
-| Validation status | [docs/VALIDATION_STATUS.md](docs/VALIDATION_STATUS.md) |
+### Production Rate and Selection Efficiency
 
-## Build and run
+The generator-level cross section decreases with increasing benchmark mass, while the fraction of events passing the fiducial selection increases.
 
-<details>
-<summary><b>Local environment and reproducible SM replay</b></summary>
+<table> <tr> <td width="50%"><img src="results/publication/generator_cross_section.png" alt="Generator cross section versus GM benchmark mass"></td> <td width="50%"><img src="results/publication/selection_efficiency.png" alt="Selection efficiency versus GM benchmark mass"></td> </tr> </table>
 
-Requires the existing `hep` environment, CMake ≥ 3.28, C++17, ROOT/PyROOT, FastJet and the bundled Pythia 8.317/HepMC2 dependencies.
+### Fiducial Cross Section
+
+The selected cross section is calculated as
+
+$$
+\sigma_{\mathrm{fid}} =
+\sigma_{\mathrm{gen}}
+\frac{N_{\mathrm{selected}}}{N_{\mathrm{analyzed}}}.
+$$
+
+<p align="center">   <img src="results/publication/fiducial_cross_section.png" width="85%" alt="Fiducial cross section versus GM benchmark mass"> </p>
+
+The competition between the decreasing production rate and increasing selection efficiency produces the observed mass dependence of the fiducial signal cross section.
+
+### Selection Dynamics
+
+<p align="center">   <img src="results/publication/cumulative_selection_efficiency.png" width="95%" alt="Cumulative selection efficiency across the five GM benchmarks"> </p>
+
+The cumulative cutflow illustrates how the different benchmark masses respond to the lepton, missing transverse momentum and VBS topology requirements.
+
+## Kinematic Phenomenology
+
+Eight observables are currently studied:
+
+| Leptonic observables                  | Hadronic observables               |
+| ------------------------------------- | ---------------------------------- |
+| Leading lepton transverse momentum    | Leading jet transverse momentum    |
+| Subleading lepton transverse momentum | Subleading jet transverse momentum |
+| Dilepton invariant mass               | Dijet invariant mass               |
+| Missing transverse momentum           | Dijet rapidity separation          |
+
+### Dilepton Invariant Mass
+
+<p align="center">   <img src="results/publication/mll_normalized_zoom_800.png" width="95%" alt="Normalized dilepton invariant mass distributions for SM and GM samples"> </p>
+
+The dilepton invariant mass exhibits a pronounced dependence on the assumed GM benchmark mass, motivating its investigation as a discriminating observable in future statistical analyses.
+
+It is not a direct reconstruction of the doubly charged Higgs mass because the final state contains two invisible neutrinos.
+
+### Lepton Kinematics and VBS Topology
+
+<table> <tr> <td width="50%"><img src="results/publication/lepton1_pt_normalized.png" alt="Normalized leading lepton transverse momentum"></td> <td width="50%"><img src="results/publication/mjj_normalized.png" alt="Normalized dijet invariant mass"></td> </tr> </table>
+
+Normalized distributions isolate differences in kinematic shape, while differential cross sections retain information about the predicted event rates.
+
+### Differential Fiducial Distributions
+
+<p align="center">   <img src="results/publication/mll_differential_log.png" width="95%" alt="Differential fiducial dilepton invariant mass distributions on a logarithmic scale"> </p>
+
+The complete figure collection is available in [results/publication](results/publication/).
+
+## Reproducibility
+
+The project supports three levels of scientific reuse.
+
+### Level 1 — Explore Published Results
+
+The repository includes numerical tables, cutflows, benchmark configurations and publication-style figures.
+
+- [Standard Model results](results/)
+- [GM benchmark results](thesis_workspace/results/gm/)
+- [Full SM–GM comparison](thesis_workspace/results/comparisons/sm_vs_gm_scan/)
+- [Publication figures](results/publication/)
+
+### Level 2 — Reproduce the ROOT Analysis Figures
+
+Nine compact selected-event ROOT datasets are included in [results/datasets](results/datasets/).
+
+From the repository root, with a compatible ROOT environment:
 
 ```bash
-source /home/naris/miniforge3/etc/profile.d/conda.sh
-conda activate hep
-export PYTHIA8DATA="$PWD/MG5_aMC_v3_8_0/HEPTools/pythia8/share/Pythia8/xmldoc"
-export LD_LIBRARY_PATH="$PWD/MG5_aMC_v3_8_0/HEPTools/pythia8/lib:$PWD/MG5_aMC_v3_8_0/HEPTools/hepmc/lib:$CONDA_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-cmake -S . -B build/local -DCMAKE_PREFIX_PATH="$CONDA_PREFIX"
-cmake --build build/local --target particle_level -j 4
-mkdir -p results/replays
-./build/local/particle_level lifetime \
-    data/sm/hepmc/ew_plus.hepmc \
-    results/replays/ew_plus_lifetime_prompt.root prompt
+root -l -b -q 'thesis_workspace/analysis/macros/plot_gm_fiducial.C("thesis_workspace","publication","results/datasets")'
 ```
 
-Use `directW` to replay the historical classifier (also the current default). Use a fresh output filename; existing outputs are refused. The separate build preserves `build/particle_level`.
+The portable plotting workflow has been tested without the original production directories or local sample aliases.
 
-View existing results without rebuilding:
+The verification reproduced the existing numerical summaries byte-for-byte and confirmed histogram bin contents, bin edges and statistical errors.
 
-```bash
-root -l data/sm/root/ew_plus.root
-```
+Dataset provenance and integrity information are available in:
 
-The four sample names are `ew_plus`, `ew_minus`, `qcd_plus`, `qcd_minus`. The eight HepMC/ROOT references are relative symlinks to preserved production files. A Git checkout alone does not supply the ignored original datasets. Keep canonical ROOT references unchanged.
+- [Dataset manifest](results/datasets/manifest.json)
+- [SHA-256 checksums](results/datasets/SHA256SUMS)
 
-</details>
+### Level 3 — Reproduce Event Generation and Reconstruction
 
-## Reproducibility and provenance
+The full computational workflow uses:
 
-[Project map](docs/PROJECT_MAP.md) · [Reproduction guide](docs/REPRODUCIBILITY.md) · [Results index](docs/RESULTS_INDEX.md) · [Historical results](docs/HISTORICAL_RESULTS.md)
+| Tool               | Purpose                                         |
+| ------------------ | ----------------------------------------------- |
+| MadGraph5_aMC@NLO | Matrix elements and event generation            |
+| GMCALC             | Georgi–Machacek benchmark calculation           |
+| Pythia8            | Parton shower and hadronization                 |
+| HepMC2             | Event representation                            |
+| FastJet            | Jet reconstruction                              |
+| C++17              | Particle-level analysis                         |
+| ROOT               | Histograms, TTrees and scientific visualization |
+| CMake              | Build configuration                             |
+| Python             | Workflow utilities and numerical comparisons    |
 
-[Sample manifest](results/samples.json) · [Checksums](results/SHA256SUMS) · [Binned distributions](results/distributions.csv) · [Comparison data](results/comparison.json)
+External software and large event-generation files are not bundled in the current public snapshot.
 
-Original `production_runs/` and `sm_*` directories remain in place. Generated process trees and MG5 installations are software/provenance, not additional active SM datasets. Historical artifacts are preserved.
+See the [public reproducibility guide](docs/PHASE1.md) and [production configurations](configs/) for the documented setup and benchmark provenance.
+
+Full end-to-end event-generation reproducibility from a clean public clone has not yet been established.
+
+## Repository Organization
+
+| Directory           | Contents                                                  |
+| ------------------- | --------------------------------------------------------- |
+| `analysis/`         | Particle-level reconstruction and analysis source         |
+| `assets/`           | Project visual identity                                   |
+| `configs/`          | Production cards and benchmark provenance                 |
+| `docs/`             | Methodology, reproducibility and validation documentation |
+| `references/`       | Scientific bibliography                                   |
+| `results/`          | Numerical results, portable datasets and figures          |
+| `scripts/`          | Computational workflow utilities                          |
+| `thesis_workspace/` | Research workspace and ROOT plotting framework            |
+| `validation/`       | Regression tests and validation evidence                  |
+
+## Scientific Status and Limitations
+
+This repository presents ongoing, preliminary phenomenological research.
+
+The analysis is performed at particle level and is inspired by published ATLAS fiducial selections. It is not an official ATLAS analysis or a detector-level measurement.
+
+Current limitations include:
+
+- Incomplete validation against published ATLAS fiducial measurements.
+- Remaining differences in truth-object and missing-momentum definitions.
+- Differences between the SM direct-W and GM prompt-lepton selections.
+- Outstanding historical build-provenance and GM150 metadata checks.
+- Incomplete generator-cut stability and systematic uncertainty studies.
+- No complete treatment of experimental backgrounds or signal–background interference.
+
+No discovery significance, observed exclusion limits or electroweak phase-transition conclusions are claimed in this release.
+
+Further details are documented in the [validation status](docs/VALIDATION_STATUS.md).
+
+## Research Roadmap
+
+| Research stage                                      | Status      |
+| --------------------------------------------------- | ----------- |
+| Computational event-generation pipeline             | Implemented |
+| Standard Model same-sign WW baseline                | Implemented |
+| Particle-level reconstruction and fiducial analysis | Implemented |
+| Five-point Georgi–Machacek mass scan                | Completed   |
+| SM–GM kinematic comparisons                         | Completed   |
+| Experimental fiducial validation                    | Ongoing     |
+| Statistical likelihood construction                 | Planned     |
+| Expected 95% CL upper limits                        | Planned     |
+| Extended Higgs parameter-space constraints          | Planned     |
+| Electroweak phase-transition investigation          | Planned     |
+
+## Release Notes
+
+See the [changelog](CHANGELOG.md) and [v0.3.0 release notes](docs/releases/v0.3.0.md).
+
+## Academic Context
+
+**MSc in Subatomic Physics**
+Aristotle University of Thessaloniki, Greece
+
+**Thesis title:**
+*From Collider Physics to the Early Universe: Same-Sign W-Boson Scattering, Extended Higgs Sectors and the Electroweak Phase Transition.*
+
+**Supervisor:** Prof. Konstantinos Kordas
+
+Scientific references and supporting literature are collected in [references/](references/).
 
 ---
-<div align="center">
-<sub>From collider observables to the physics of the early Universe.</sub>
-</div>
+
+<p align="center">   <b>From particle interactions to the evolution of the Universe.</b><br>   Collider to Cosmos · Computational Particle Physics Research </p>
