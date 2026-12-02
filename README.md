@@ -71,9 +71,9 @@ Its physical scalar spectrum contains a custodial fiveplet, including a doubly c
 The signal topology investigated here is
 
 $$
-pp \rightarrow H_5^{++}jj
-\rightarrow W^{+(*)}W^{+(*)}jj
-\rightarrow \ell^+\nu\ell^+\nu jj.
+pp \rightarrow H_{5}^{++},jj
+\rightarrow W^{+(\ast)},W^{+(\ast)},jj
+\rightarrow \ell^{+}\nu_{\ell},\ell^{+}\nu_{\ell},jj
 $$
 
 Five mass benchmarks are investigated:
